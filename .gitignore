@@ -1,0 +1,43 @@
+# Sensitive credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*credentials*
+*secrets*
+*.token
+
+# Raw data and patient-level datasets (review any exception manually)
+raw_data/
+data/raw/
+*.fastq
+*.fastq.gz
+*.bam
+*.bai
+*.cram
+*.h5
+*.h5ad
+*.h5seurat
+*.rds
+*.RData
+*.parquet
+*.loom
+*.mtx
+*.mtx.gz
+*.ome.tif
+*.ome.tiff
+
+# Figures, logs, temporary outputs
+logs/
+*.log
+slurm-*.out
+*.tmp
+*.part
+.Rhistory
+.Rproj.user/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
