@@ -1,0 +1,34 @@
+#!/bin/bash
+#SBATCH -p short                # partition name
+#SBATCH -t 0-8:00               # hours:minutes runlimit after which job will be killed
+#SBATCH -n 6            # number of cores requested -- this needs to be greater than or equal to the number of cores you plan to use to run your job
+#SBATCH --job-name samtoolsSambamba                # Job name
+#SBATCH -o %j.out                       # File to which standard out will be written
+#SBATCH -e %j.err               # File to which standard error will be written
+#SBATCH --mail-type=END
+#SBATCH --mail-user=chen_chu@hms.harvard.edu
+
+
+# set up the software environment
+module load fastqc/0.11.3
+module load gcc/6.2.0  
+module load samtools/1.3.1
+export PATH=/n/app/bcbio/tools/bin:$PATH 	# for using 'sambamba'
+
+
+# Create BAM from SAM
+samtools view -h -S -b -@ 6 -o MB468_Tagto_BRD4.notSorted.bam MB468_Tagto_BRD4.notSorted.sam
+
+# Sort BAM file by genomic coordinates
+sambamba sort -t 6 -o MB468_Tagto_BRD4.sorted.bam MB468_Tagto_BRD4.notSorted.bam
+
+# Filter out duplicates
+sambamba view -h -t 6 -f bam -F "[XS] == null and not unmapped " MB468_Tagto_BRD4.sorted.bam > MB468_Tagto_BRD4_aln.bam
+
+#Index the final aln_bam file
+samtools index MB468_Tagto_BRD4_aln.bam MB468_Tagto_BRD4_aln.bam.bai
+
+
+
+
+

@@ -1,0 +1,17 @@
+#!/bin/bash
+#SBATCH -p short		# Partition to submit to
+#SBATCH -t 0-12:00		# Time in minutes
+#SBATCH -c 6                    # Number of cores requested
+#SBATCH -N 1                    # Ensure that all cores are on one machine (span[hosts=1])
+#SBATCH --mem=12G               # Memory total in GB (see also --mem-per-cpu)
+#SBATCH --mail-type=END
+#SBATCH --mail-user=chen_chu@hms.harvard.edu
+
+
+
+macs2 callpeak -t /n/data2/dfci/cancerbio/sicinski/results/bowtie2-2.2.9/ToBeDoneBamCoverage/E1_1_aln.bam \
+-c /n/data2/dfci/cancerbio/sicinski/results/bowtie2-2.2.9/ToBeDoneBamCoverage/E1_Input_aln.bam \
+-f BAMPE -g hs \
+-n E1_1_q0.05 -q 0.05 \
+--outdir . 2> ./E1_1_q0.05.log
+
